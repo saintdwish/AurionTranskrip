@@ -1,321 +1,264 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aurion Transkrip - Video to Text</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/html-docx-js/dist/html-docx.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
-        
-        /* Kustomisasi Scrollbar untuk area teks */
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050b18">
+<title>Aurion Transkrip</title>
+<style>
+:root{--blue:#087bff;--cyan:#27c8ff;--ink:#eef6ff;--muted:#9fb3ce;--line:rgba(56,166,255,.32)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#030916}
+button,a{font:inherit}
+a{color:inherit;text-decoration:none}
+.view{min-height:100vh}
+[hidden]{display:none!important}
+.container{width:min(1160px,calc(100% - 44px));margin:auto}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.12;background-image:linear-gradient(rgba(80,150,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(80,150,255,.12) 1px,transparent 1px);background-size:54px 54px}
 
-        /* CSS Khusus Print PDF */
-        @media print {
-            .no-print { display: none !important; }
-            body { background: white; }
-            .print-container { box-shadow: none !important; border: none !important; }
-            .print-text { font-size: 12pt; }
-        }
+/* Shared header */
+header{height:82px;display:flex;align-items:center;border-bottom:1px solid rgba(48,145,255,.2);background:rgba(3,9,20,.82);backdrop-filter:blur(18px);position:relative;z-index:5}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand img{width:46px;height:46px;object-fit:contain;filter:drop-shadow(0 0 13px rgba(0,140,255,.35))}
+.brand-name{font-weight:850;line-height:1.08;letter-spacing:-.4px}
+.brand-name span{display:block;color:#23a9ff}
+.brand-sub{font-size:11px;color:#91a9c8;margin-top:4px}
+.links{display:flex;align-items:center;gap:26px;color:#c0cee2;font-size:13px}
+.links a:hover{color:#35caff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid rgba(87,190,255,.65);border-radius:999px;padding:13px 23px;color:white;font-weight:750;font-size:14px;background:linear-gradient(120deg,#05aaff,#0754ed);box-shadow:0 0 28px rgba(0,126,255,.25);cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 38px rgba(0,160,255,.4)}
+.back-btn{border:1px solid rgba(159,194,235,.28);border-radius:999px;padding:10px 17px;color:#dbeaff;background:rgba(9,23,46,.7);cursor:pointer;font-size:13px}
+.back-btn:hover{border-color:var(--cyan)}
 
-        /* Background khusus Landing Page */
-        #landingPage {
-            background-image: url('bg.png');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            background-color: #ffffff;
-        }
-    </style>
+/* Landing page */
+#homeView{background:
+linear-gradient(180deg,rgba(2,8,20,.60),rgba(2,8,20,.88)),
+url("assets/bg.png") center/cover fixed,
+radial-gradient(ellipse at 20% 28%,rgba(0,103,255,.16),transparent 34%),
+linear-gradient(135deg,#030711,#07152b 48%,#030914)}
+.hero{padding:76px 0 52px}
+.hero-grid{display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:60px}
+.visual{position:relative;min-height:370px;display:grid;place-items:center}
+.visual:before{content:"";position:absolute;width:315px;height:315px;border:1px solid rgba(0,164,255,.42);border-radius:50%;box-shadow:0 0 55px rgba(0,123,255,.15),inset 0 0 50px rgba(0,123,255,.08)}
+.visual:after{content:"";position:absolute;width:100%;height:100px;top:50%;transform:translateY(-50%);background:repeating-linear-gradient(90deg,transparent 0 9px,rgba(0,176,255,.75) 10px 12px,transparent 13px 21px);opacity:.26;filter:drop-shadow(0 0 8px #009dff);mask-image:linear-gradient(90deg,transparent,black 18%,black 82%,transparent)}
+.main-logo{position:relative;z-index:1;width:min(300px,78%);max-height:300px;object-fit:contain;filter:drop-shadow(0 0 28px rgba(0,130,255,.38))}
+.eyebrow{color:#36c5ff;text-transform:uppercase;letter-spacing:3px;font-size:11px;font-weight:800}
+h1{margin:14px 0 18px;font-size:clamp(42px,6vw,74px);line-height:.98;letter-spacing:-3.5px}
+h1 span{display:block;color:#159dff;text-shadow:0 0 28px rgba(0,139,255,.22)}
+.lead{color:#c1cde0;max-width:540px;line-height:1.75;font-size:16px}
+.hero-actions{display:flex;align-items:center;gap:18px;margin-top:30px;flex-wrap:wrap}
+.subnote{color:#8095b2;font-size:12px}
+.wave-line{height:70px;position:relative;margin-top:0;overflow:hidden;opacity:.7}
+.wave-line:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 15%,rgba(0,145,255,.12) 50%,transparent 85%);border-top:1px solid rgba(0,157,255,.35);border-bottom:1px solid rgba(0,157,255,.2);transform:skewY(-4deg)}
+.wave-line:after{content:"";position:absolute;left:-5%;right:-5%;top:50%;height:40px;background:repeating-linear-gradient(90deg,transparent 0 7px,#078cff 8px 10px,transparent 11px 18px);opacity:.4;mask-image:linear-gradient(90deg,transparent,black 20%,black 80%,transparent)}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:22px 0 70px}
+.feature{padding:26px 20px;min-height:175px;text-align:center;border:1px solid var(--line);background:linear-gradient(145deg,rgba(13,32,61,.84),rgba(5,14,29,.72));border-radius:17px;box-shadow:inset 0 1px rgba(255,255,255,.035),0 18px 45px rgba(0,0,0,.16);transition:.25s}
+.feature:hover{transform:translateY(-5px);border-color:rgba(37,190,255,.7)}
+.feature-icon{font-size:30px;color:#28baff;margin-bottom:14px;text-shadow:0 0 18px rgba(0,145,255,.5)}
+.feature h3{font-size:15px;margin:0 0 9px}
+.feature p{color:var(--muted);font-size:12px;line-height:1.65;margin:0}
+.sponsors{padding:5px 0 65px;text-align:center}
+.section-label{display:flex;align-items:center;gap:22px;justify-content:center;color:#d5e2f4;letter-spacing:5px;font-size:11px;font-weight:800}
+.section-label:before,.section-label:after{content:"";height:1px;width:min(190px,18vw);background:linear-gradient(90deg,transparent,#168fff)}
+.section-label:after{transform:rotate(180deg)}
+.sponsor-logos{display:flex;justify-content:center;align-items:center;gap:48px;margin:32px auto 0;flex-wrap:wrap}
+.sponsor-logos img{width:min(280px,38vw);height:78px;object-fit:contain}
+footer{border-top:1px solid rgba(52,139,235,.18);padding:20px;color:#7187a5;font-size:12px;text-align:center}
+
+/* Upload page */
+#uploadView{background:
+linear-gradient(180deg,rgba(2,8,20,.62),rgba(2,8,20,.82)),
+url("assets/bg.png") center/cover fixed,
+#030916}
+.upload-main{padding:55px 0 80px}
+.intro{text-align:center;margin-bottom:32px}
+.pill{display:inline-flex;align-items:center;gap:8px;color:#68d5ff;border:1px solid rgba(44,170,255,.3);border-radius:999px;background:rgba(0,85,180,.12);padding:7px 13px;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.pill:before{content:"";width:6px;height:6px;border-radius:50%;background:#28c7ff;box-shadow:0 0 10px #28c7ff}
+.intro h2{margin:17px 0 10px;font-size:clamp(30px,5vw,46px);letter-spacing:-1.7px}
+.intro h2 span{color:#36aaff;text-shadow:0 0 28px rgba(0,129,255,.35)}
+.intro p{margin:0;color:#a9bdd8;font-size:14px;line-height:1.7}
+.upload-card{max-width:930px;margin:0 auto;padding:42px 28px 32px;border:1px solid rgba(63,171,255,.5);border-radius:22px;background:linear-gradient(145deg,rgba(8,27,57,.88),rgba(3,12,29,.9));box-shadow:0 24px 80px rgba(0,0,0,.38),0 0 42px rgba(0,106,255,.12),inset 0 1px rgba(255,255,255,.06);backdrop-filter:blur(16px);text-align:center;position:relative;overflow:hidden;transition:.2s}
+.upload-card:before{content:"";position:absolute;left:12%;right:12%;top:0;height:1px;background:linear-gradient(90deg,transparent,#42caff,transparent);box-shadow:0 0 20px #168fff}
+.upload-card.dragover{border-color:#48d7ff;box-shadow:0 0 0 3px rgba(30,173,255,.12),0 0 55px rgba(0,145,255,.22)}
+.upload-icon{width:74px;height:74px;margin:0 auto 19px;display:grid;place-items:center;border-radius:20px;color:white;font-size:32px;background:linear-gradient(145deg,#24bfff,#0756e8);box-shadow:0 12px 32px rgba(0,104,255,.35),inset 0 1px rgba(255,255,255,.35)}
+.upload-card h3{margin:0 0 9px;font-size:21px}
+.hint{margin:0;color:#9db2ce;font-size:13px}
+.file-name{min-height:20px;margin:17px 0 0;color:#68d5ff;font-size:12px;overflow-wrap:anywhere}
+.actions{width:min(460px,100%);margin:22px auto 0;display:grid;gap:12px}
+.file-label,.process-btn{width:100%;min-height:51px;display:flex;align-items:center;justify-content:center;border-radius:11px;font-size:14px;font-weight:750;cursor:pointer;transition:.2s}
+.file-label{color:#dceaff;border:1px solid rgba(157,193,232,.3);background:rgba(8,24,48,.82)}
+.file-label:hover{border-color:#42caff;background:rgba(10,48,88,.8)}
+.file-label input{display:none}
+.process-btn{border:1px solid rgba(90,194,255,.65);color:white;background:linear-gradient(110deg,#087bff,#1456e9);box-shadow:0 9px 24px rgba(0,95,255,.28)}
+.process-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,126,255,.4)}
+.process-btn:disabled{opacity:.48;cursor:not-allowed}
+.formats{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-top:23px}
+.formats span{color:#9eb7d7;border:1px solid rgba(91,153,218,.22);border-radius:999px;padding:6px 11px;font-size:10px;background:rgba(4,17,37,.5)}
+.footnote{text-align:center;color:#7189a9;font-size:11px;margin:20px 0 0}
+@media(max-width:850px){.links{gap:14px}.hero-grid{grid-template-columns:1fr;gap:20px;text-align:center}.visual{min-height:290px;order:1}.hero-copy{order:2}.lead{margin-inline:auto}.hero-actions{justify-content:center}.features{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.container{width:min(100% - 30px,1160px)}header{height:70px}.brand img{width:38px;height:38px}.brand-name{font-size:14px}.brand-sub{font-size:9px}.links{display:none}.nav>.btn{padding:10px 14px;font-size:11px}.back-btn{padding:9px 12px;font-size:11px;white-space:nowrap}.hero{padding:38px 0 30px}.visual{min-height:250px}.visual:before{width:235px;height:235px}.main-logo{width:min(225px,76%)}h1{font-size:clamp(42px,12vw,58px);letter-spacing:-2px}.lead{font-size:14px}.features{grid-template-columns:1fr 1fr;gap:11px;padding-bottom:48px}.feature{padding:20px 12px;min-height:165px}.feature h3{font-size:13px}.feature p{font-size:11px}.sponsor-logos{gap:12px}.sponsor-logos img{width:82%;height:65px}.upload-main{padding:42px 0 60px}.upload-card{padding:32px 16px 25px;border-radius:17px}.upload-card h3{font-size:18px}.hint{font-size:12px;line-height:1.6}.upload-icon{width:64px;height:64px;border-radius:17px}}
+</style>
 </head>
 <body>
 
-    <!-- ========================================== -->
-    <!-- BAGIAN 1: LANDING PAGE (HALAMAN DEPAN)     -->
-    <!-- ========================================== -->
-    <div id="landingPage" class="min-h-screen flex flex-col justify-center items-center p-4 relative transition-opacity duration-500">
-        
-        <div class="w-full max-w-6xl flex flex-col md:flex-row items-center justify-between gap-8 relative">
-            
-            <!-- IKLAN KIRI (ads1) -->
-            <div class="hidden lg:flex flex-col items-center w-1/4">
-                <img src="ads1.png" alt="Sponsor Kiri" class="w-full max-w-[250px] object-contain hover:scale-105 transition-transform duration-300">
-            </div>
-
-            <!-- KONTEN TENGAH -->
-            <div class="flex flex-col items-center text-center w-full md:w-2/4 z-10">
-                
-                <!-- Logo Utama -->
-                <img src="logo.png" alt="Aurion Transkrip Logo" class="w-72 md:w-96 mb-4 object-contain drop-shadow-lg">
-                
-                <!-- Tagline -->
-                <p class="text-gray-500 text-lg md:text-xl font-medium mb-10">
-                    Video to text, made simple.
-                </p>
-
-                <!-- Tombol START NOW (Memanggil fungsi JS) -->
-                <button onclick="startApp()" class="bg-[#cbd5e1] hover:bg-[#94a3b8] text-black font-bold text-lg py-4 px-16 rounded shadow-md transition-all duration-300 transform hover:-translate-y-1 block">
-                    START NOW
-                </button>
-
-                <!-- Label Sponsored -->
-                <p class="text-xs text-gray-500 font-semibold tracking-wider mt-16 uppercase">
-                    Sponsored By
-                </p>
-            </div>
-
-            <!-- IKLAN KANAN (ads2) -->
-            <div class="hidden lg:flex flex-col items-center w-1/4">
-                <img src="ads2.png" alt="Sponsor Kanan" class="w-full max-w-[250px] object-contain hover:scale-105 transition-transform duration-300">
-            </div>
-
+<!-- PAGE 1: LANDING PAGE -->
+<div id="homeView" class="view">
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#" aria-label="Aurion Transkrip">
+        <img src="assets/logo.png" alt="Aurion Transkrip">
+        <div class="brand-name">Aurion<span>Transkrip</span></div>
+      </a>
+      <nav class="links">
+        <a href="#homeFeatures">Features</a>
+        <a href="#homeSponsors">Sponsored By</a>
+      </nav>
+      <button class="btn" type="button" data-open-upload>Start Now <span>›</span></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero container">
+      <div class="hero-grid">
+        <div class="visual"><img class="main-logo" src="assets/logo.png" alt="Logo Aurion Transkrip"></div>
+        <div class="hero-copy">
+          <div class="eyebrow">Smart transcription platform</div>
+          <h1>Aurion <span>Transkrip</span></h1>
+          <p class="lead">Video to text, made simple. Transkripsikan audio dan video dengan alur yang praktis melalui Aurion Transkrip.</p>
+          <div class="hero-actions">
+            <button class="btn" type="button" data-open-upload>▶ &nbsp; Start Now <span>›</span></button>
+            <span class="subnote">Simple · Fast · Accessible</span>
+          </div>
         </div>
+      </div>
+      <div class="wave-line" aria-hidden="true"></div>
+    </section>
+    <section class="features container" id="homeFeatures">
+      <article class="feature"><div class="feature-icon">ϟ</div><h3>Fast &amp; Accurate</h3><p>Ubah audio dan video menjadi teks dengan alur yang praktis.</p></article>
+      <article class="feature"><div class="feature-icon">▥</div><h3>Multiple Formats</h3><p>Dukungan untuk berbagai format audio dan video.</p></article>
+      <article class="feature"><div class="feature-icon">⬡</div><h3>Secure &amp; Private</h3><p>Pengalaman transkripsi dengan perhatian pada privasi pengguna.</p></article>
+      <article class="feature"><div class="feature-icon">▣</div><h3>Easy to Use</h3><p>Antarmuka sederhana agar proses transkripsi mudah diikuti.</p></article>
+    </section>
+    <section class="sponsors container" id="homeSponsors">
+      <div class="section-label">SPONSORED BY</div>
+      <div class="sponsor-logos">
+        <img src="assets/aurion-flow-blue.png" alt="Aurion Flow Blue">
+        <img src="assets/aurion-flow-gold.png" alt="Aurion Flow Gold">
+      </div>
+    </section>
+  </main>
+  <footer>© <span class="year"></span> Aurion Transkrip. All rights reserved.</footer>
+</div>
+
+<!-- PAGE 2: VIDEO UPLOAD PAGE -->
+<div id="uploadView" class="view" hidden>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#" data-back-home aria-label="Aurion Transkrip Home">
+        <img src="assets/logo.png" alt="Aurion Transkrip">
+        <div>
+          <div class="brand-name">Aurion Transkrip</div>
+          <div class="brand-sub">Video to Text Generator</div>
+        </div>
+      </a>
+      <button class="back-btn" type="button" data-back-home>← Kembali ke Home</button>
     </div>
+  </header>
+  <main class="container upload-main">
+    <section class="intro">
+      <div class="pill">AI-powered transcription</div>
+      <h2>Ubah Video Menjadi <span>Teks</span></h2>
+      <p>Unggah video kamu dan mulai proses transkripsi dengan mudah.</p>
+    </section>
+    <section class="upload-card" id="dropArea">
+      <div class="upload-icon" aria-hidden="true">⇧</div>
+      <h3>Drag &amp; Drop Your Video Here</h3>
+      <p class="hint">Supports MP4, MOV, AVI, and more (Max 500MB)</p>
+      <p class="file-name" id="fileName" aria-live="polite">Belum ada file yang dipilih</p>
+      <div class="actions">
+        <label class="file-label">
+          <input id="videoInput" type="file" accept="video/*">
+          <span>＋ &nbsp; Pilih File Video</span>
+        </label>
+        <button class="process-btn" id="processBtn" type="button" disabled>▷ &nbsp; Process Video</button>
+      </div>
+      <div class="formats"><span>MP4</span><span>MOV</span><span>AVI</span><span>MAX 500 MB</span></div>
+    </section>
+    <p class="footnote">Pilih video maksimal 500 MB. Hubungkan tombol Process Video ke backend/API transkripsi untuk memproses video.</p>
+  </main>
+  <footer>© <span class="year"></span> Aurion Transkrip. All rights reserved.</footer>
+</div>
 
-    <!-- ========================================== -->
-    <!-- BAGIAN 2: APLIKASI TRANSKRIP (Awalnya Disembunyikan) -->
-    <!-- ========================================== -->
-    <div id="appPage" class="hidden min-h-screen text-slate-800 p-4 md:p-8">
-        
-        <!-- HEADER / NAVIGASI ATAS -->
-        <header class="max-w-6xl mx-auto flex justify-between items-center mb-8 no-print">
-            <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
-                <!-- Pakai logo.png yang tadi -->
-                <img src="logo.png" alt="Logo" class="h-10 object-contain">
-                <div>
-                    <h1 class="text-xl font-bold text-slate-900 leading-tight">Aurion Transkrip</h1>
-                    <p class="text-xs text-slate-500">Video to Text Generator</p>
-                </div>
-            </div>
-            <div class="flex items-center gap-4">
-                <div class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-full border border-slate-200 shadow-sm cursor-pointer hover:bg-slate-50" onclick="goHome()">
-                    <span class="text-sm font-medium text-slate-600">Kembali ke Home</span>
-                </div>
-            </div>
-        </header>
+<script>
+const homeView = document.getElementById('homeView');
+const uploadView = document.getElementById('uploadView');
 
-        <main class="max-w-6xl mx-auto space-y-6">
-            
-            <!-- UPLOAD AREA -->
-            <div class="no-print bg-gradient-to-b from-blue-50 to-white border-2 border-dashed border-blue-300 rounded-2xl p-8 text-center shadow-sm relative overflow-hidden">
-                <div class="relative z-10 flex flex-col items-center">
-                    <div class="w-16 h-16 bg-blue-600 text-white rounded-2xl flex items-center justify-center shadow-lg shadow-blue-500/30 mb-4 transform hover:scale-105 transition-transform">
-                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
-                    </div>
-                    <h2 class="text-xl font-bold text-slate-800 mb-1">Drag & Drop Your Video Here</h2>
-                    <p class="text-sm text-slate-500 mb-6">Supports MP4, MOV, AVI, and more (Max 500MB)</p>
-                    
-                    <form id="uploadForm" class="w-full max-w-md">
-                        <div class="flex flex-col gap-3">
-                            <input type="file" id="videoInput" accept="video/*" required class="hidden">
-                            <label for="videoInput" class="cursor-pointer bg-white border border-slate-300 text-slate-700 font-medium py-2.5 px-4 rounded-lg hover:bg-slate-50 transition-colors w-full block">
-                                Pilih File Video
-                            </label>
-                            <span id="fileName" class="text-sm text-blue-600 font-medium truncate"></span>
-                            
-                            <button type="submit" id="btnProses" class="mt-2 bg-blue-600 text-white font-semibold py-3 px-6 rounded-xl hover:bg-blue-700 shadow-lg shadow-blue-500/30 transition-all flex justify-center items-center gap-2 w-full">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                                Process Video
-                            </button>
-                        </div>
-                    </form>
-                    <p id="statusArea" class="hidden text-sm text-blue-600 font-bold animate-pulse mt-4">⏳ Sedang memproses video di VPS... Mohon tunggu...</p>
-                </div>
-            </div>
+function showUpload() {
+  homeView.hidden = true;
+  uploadView.hidden = false;
+  window.scrollTo({top: 0, behavior: 'instant'});
+  history.pushState({page: 'upload'}, '', '#upload');
+}
+function showHome(updateHistory = true) {
+  uploadView.hidden = true;
+  homeView.hidden = false;
+  if (updateHistory && location.hash === '#upload') history.pushState({page: 'home'}, '', location.pathname + location.search);
+  window.scrollTo({top: 0, behavior: 'instant'});
+}
+document.querySelectorAll('[data-open-upload]').forEach(button => button.addEventListener('click', showUpload));
+document.querySelectorAll('[data-back-home]').forEach(button => button.addEventListener('click', () => showHome()));
+window.addEventListener('popstate', () => {
+  if (location.hash === '#upload') { homeView.hidden = true; uploadView.hidden = false; }
+  else { uploadView.hidden = true; homeView.hidden = false; }
+  window.scrollTo({top: 0, behavior: 'instant'});
+});
+if (location.hash === '#upload') { homeView.hidden = true; uploadView.hidden = false; }
 
-            <!-- HASIL TRANSKRIP -->
-            <div id="resultSection" class="hidden print-container bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
-                
-                <div class="p-5 border-b border-slate-200 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-slate-50">
-                    <div class="flex items-center gap-3">
-                        <div class="p-2 bg-blue-100 text-blue-600 rounded-lg">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                        </div>
-                        <div>
-                            <h3 class="text-lg font-bold text-slate-800">Transcription Results</h3>
-                            <p class="text-xs text-slate-500">Edit your transcript and view the video preview</p>
-                        </div>
-                    </div>
-                    
-                    <div class="flex gap-2 no-print">
-                        <button onclick="window.print()" class="bg-red-500 hover:bg-red-600 text-white text-sm font-semibold py-2 px-4 rounded-lg flex items-center gap-2 shadow-sm transition-colors">
-                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd"></path></svg>
-                            Save as PDF
-                        </button>
-                        <button onclick="downloadWord()" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold py-2 px-4 rounded-lg flex items-center gap-2 shadow-sm transition-colors">
-                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd"></path></svg>
-                            Save as Word
-                        </button>
-                    </div>
-                </div>
+document.querySelectorAll('.year').forEach(el => el.textContent = new Date().getFullYear());
 
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-0">
-                    <!-- Kiri: Teks -->
-                    <div class="p-6 border-r border-slate-200 h-[500px] flex flex-col">
-                        <div class="no-print flex items-center gap-2 mb-4 pb-3 border-b border-slate-100">
-                            <select class="text-sm border-slate-200 rounded p-1 text-slate-600 outline-none"><option>Normal</option></select>
-                            <div class="w-px h-4 bg-slate-300 mx-1"></div>
-                            <button class="p-1 text-slate-400 hover:text-slate-700 font-bold">B</button>
-                            <button class="p-1 text-slate-400 hover:text-slate-700 italic font-serif">I</button>
-                            <button class="p-1 text-slate-400 hover:text-slate-700 underline">U</button>
-                        </div>
-                        <div id="transcriptText" class="overflow-y-auto flex-1 space-y-4 pr-2 print-text">
-                            <!-- Diisi JS -->
-                        </div>
-                    </div>
+const input = document.getElementById('videoInput');
+const dropArea = document.getElementById('dropArea');
+const fileName = document.getElementById('fileName');
+const processBtn = document.getElementById('processBtn');
+const maxSize = 500 * 1024 * 1024;
 
-                    <!-- Kanan: Video -->
-                    <div class="p-6 bg-slate-50 flex flex-col items-center justify-center relative min-h-[300px]">
-                        <video id="videoPreview" controls class="w-full rounded-xl shadow-lg border border-slate-300 bg-black aspect-video object-contain"></video>
-                        <div class="no-print mt-4 text-xs text-slate-500 text-center">
-                            <p>Video preview ini hanya tampil di layar.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </main>
-    </div>
-
-    <!-- SCRIPT JAVASCRIPT -->
-    <script>
-        // ==========================================
-        // LOGIKA PERPINDAHAN HALAMAN (LANDING -> APP)
-        // ==========================================
-        function startApp() {
-            document.getElementById('landingPage').classList.add('hidden');
-            document.getElementById('appPage').classList.remove('hidden');
-            window.scrollTo(0, 0); // Scroll ke atas
-        }
-
-        function goHome() {
-            document.getElementById('appPage').classList.add('hidden');
-            document.getElementById('landingPage').classList.remove('hidden');
-            window.scrollTo(0, 0);
-        }
-
-        // ==========================================
-        // LOGIKA APLIKASI TRANSKRIP
-        // ==========================================
-        const VPS_URL = "http://IP_VPS_KAMU:5000"; // ⚠️ GANTI DENGAN IP VPS KAMU
-        
-        const form = document.getElementById('uploadForm');
-        const videoInput = document.getElementById('videoInput');
-        const fileNameDisplay = document.getElementById('fileName');
-        const btnProses = document.getElementById('btnProses');
-        const statusArea = document.getElementById('statusArea');
-        const resultSection = document.getElementById('resultSection');
-        const transcriptText = document.getElementById('transcriptText');
-        const videoPreview = document.getElementById('videoPreview');
-
-        let localVideoURL = null;
-        let rawData = [];
-
-        videoInput.addEventListener('change', (e) => {
-            if (e.target.files.length > 0) {
-                const file = e.target.files[0];
-                fileNameDisplay.innerText = `📁 ${file.name}`;
-                if (localVideoURL) URL.revokeObjectURL(localVideoURL);
-                localVideoURL = URL.createObjectURL(file);
-                videoPreview.src = localVideoURL;
-            }
-        });
-
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const file = videoInput.files[0];
-            if (!file) return alert("Pilih video dulu!");
-
-            const formData = new FormData();
-            formData.append('video', file);
-
-            btnProses.disabled = true;
-            btnProses.innerHTML = `<svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Memproses...`;
-            statusArea.classList.remove('hidden');
-            resultSection.classList.add('hidden');
-            transcriptText.innerHTML = "";
-
-            try {
-                const response = await fetch(`${VPS_URL}/api/transcribe`, {
-                    method: 'POST',
-                    body: formData
-                });
-
-                if (!response.ok) throw new Error("Gagal memproses di server.");
-
-                const result = await response.json();
-                rawData = result.data;
-                renderTranscript(rawData);
-
-                statusArea.classList.add('hidden');
-                resultSection.classList.remove('hidden');
-                
-            } catch (error) {
-                console.error(error);
-                alert("Error: " + error.message + "\nPastikan VPS menyala dan URL API benar.");
-            } finally {
-                btnProses.disabled = false;
-                btnProses.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> Process Video`;
-            }
-        });
-
-        function renderTranscript(data) {
-            data.forEach((item, index) => {
-                const div = document.createElement('div');
-                div.className = "group relative";
-                const timeStr = new Date(item.start * 1000).toISOString().substr(11, 8);
-                
-                div.innerHTML = `
-                    <div class="flex gap-2 items-start">
-                        <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-1 rounded-md mt-0.5 whitespace-nowrap no-print">${timeStr}</span>
-                        <div contenteditable="true" class="outline-none focus:bg-blue-50/50 p-1 rounded w-full text-sm leading-relaxed text-slate-700 focus:ring-1 focus:ring-blue-300 transition-all">${item.teks}</div>
-                    </div>
-                `;
-                transcriptText.appendChild(div);
-            });
-        }
-
-        function downloadWord() {
-            let wordContent = `<h2 style="text-align:center; font-family:Arial;">Aurion Transkrip</h2><hr>`;
-            const editableDivs = transcriptText.querySelectorAll('[contenteditable="true"]');
-            const times = transcriptText.querySelectorAll('.text-xs.font-semibold');
-            
-            editableDivs.forEach((div, index) => {
-                const time = times[index].innerText;
-                const text = div.innerText;
-                const imgUrl = rawData[index] ? rawData[index].gambar : '';
-                
-                wordContent += `
-                    <table style="width:100%; border-collapse: collapse; margin-bottom: 20px; font-family:Arial;">
-                        <tr>
-                            <td style="width: 50%; padding: 10px; vertical-align: top; border-bottom: 1px solid #ddd;">
-                                <strong style="color: #2563eb; font-size: 10pt;">${time}</strong><br>
-                                <span style="font-size: 11pt;">${text}</span>
-                            </td>
-                            <td style="width: 50%; padding: 10px; vertical-align: top; border-bottom: 1px solid #ddd; text-align: center;">
-                                <img src="${imgUrl}" style="max-width: 300px; border: 1px solid #ccc;">
-                            </td>
-                        </tr>
-                    </table>
-                `;
-            });
-
-            const htmlContent = `<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body>${wordContent}</body></html>`;
-            const converted = htmlDocx.asBlob(htmlContent);
-            const url = URL.createObjectURL(converted);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'Aurion_Transkrip.docx';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-        }
-    </script>
+function setFile(file) {
+  if (!file) return;
+  if (!file.type.startsWith('video/')) {
+    fileName.textContent = 'Format file tidak dikenali. Pilih file video.';
+    processBtn.disabled = true;
+    input.value = '';
+    return;
+  }
+  if (file.size > maxSize) {
+    fileName.textContent = 'Ukuran file melebihi batas 500 MB.';
+    processBtn.disabled = true;
+    input.value = '';
+    return;
+  }
+  fileName.textContent = '✓ ' + file.name + ' · ' + (file.size / (1024 * 1024)).toFixed(1) + ' MB';
+  processBtn.disabled = false;
+}
+input.addEventListener('change', () => setFile(input.files[0]));
+['dragenter','dragover'].forEach(name => dropArea.addEventListener(name, e => {
+  e.preventDefault(); dropArea.classList.add('dragover');
+}));
+['dragleave','drop'].forEach(name => dropArea.addEventListener(name, e => {
+  e.preventDefault(); dropArea.classList.remove('dragover');
+}));
+dropArea.addEventListener('drop', e => {
+  const file = e.dataTransfer.files[0];
+  if (file) {
+    const transfer = new DataTransfer();
+    transfer.items.add(file);
+    input.files = transfer.files;
+    setFile(file);
+  }
+});
+processBtn.addEventListener('click', () => {
+  alert('Video sudah dipilih. Sambungkan tombol ini ke API/backend transkripsi untuk memproses video.');
+});
+</script>
 </body>
 </html>
