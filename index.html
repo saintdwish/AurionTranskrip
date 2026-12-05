@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aurion Transkrip</title>
+    <title>Aurion Transkrip - Video to Text</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/html-docx-js/dist/html-docx.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
         
@@ -23,138 +23,186 @@
             .print-container { box-shadow: none !important; border: none !important; }
             .print-text { font-size: 12pt; }
         }
+
+        /* Background khusus Landing Page */
+        #landingPage {
+            background-image: url('bg.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: #ffffff;
+        }
     </style>
 </head>
-<body class="min-h-screen text-slate-800 p-4 md:p-8">
+<body>
 
-    <!-- HEADER / NAVIGASI ATAS -->
-    <header class="max-w-6xl mx-auto flex justify-between items-center mb-8 no-print">
-        <div class="flex items-center gap-3">
-            <!-- Logo Placeholder (Bisa diganti <img src="logo.png">) -->
-            <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/30">
-                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-            </div>
-            <div>
-                <h1 class="text-xl font-bold text-slate-900 leading-tight">Aurion Transkrip</h1>
-                <p class="text-xs text-slate-500">Video to Text Generator</p>
-            </div>
-        </div>
-        <div class="flex items-center gap-4">
-            <button class="text-slate-400 hover:text-slate-600 relative">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
-            </button>
-            <div class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-full border border-slate-200 shadow-sm">
-                <img src="https://ui-avatars.com/api/?name=User&background=0D8ABC&color=fff" class="w-6 h-6 rounded-full">
-                <span class="text-sm font-medium hidden md:block">Fahmi</span>
-            </div>
-        </div>
-    </header>
-
-    <main class="max-w-6xl mx-auto space-y-6">
+    <!-- ========================================== -->
+    <!-- BAGIAN 1: LANDING PAGE (HALAMAN DEPAN)     -->
+    <!-- ========================================== -->
+    <div id="landingPage" class="min-h-screen flex flex-col justify-center items-center p-4 relative transition-opacity duration-500">
         
-        <!-- UPLOAD AREA -->
-        <div class="no-print bg-gradient-to-b from-blue-50 to-white border-2 border-dashed border-blue-300 rounded-2xl p-8 text-center shadow-sm relative overflow-hidden">
-            <!-- Dekorasi Background -->
-            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full opacity-10 pointer-events-none">
-                <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full"><path d="M0 100 C 20 0 50 0 100 100 Z" fill="#3b82f6"/></svg>
+        <div class="w-full max-w-6xl flex flex-col md:flex-row items-center justify-between gap-8 relative">
+            
+            <!-- IKLAN KIRI (ads1) -->
+            <div class="hidden lg:flex flex-col items-center w-1/4">
+                <img src="ads1.png" alt="Sponsor Kiri" class="w-full max-w-[250px] object-contain hover:scale-105 transition-transform duration-300">
             </div>
 
-            <div class="relative z-10 flex flex-col items-center">
-                <!-- Icon Upload -->
-                <div class="w-16 h-16 bg-blue-600 text-white rounded-2xl flex items-center justify-center shadow-lg shadow-blue-500/30 mb-4 transform hover:scale-105 transition-transform">
-                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
-                </div>
-                <h2 class="text-xl font-bold text-slate-800 mb-1">Drag & Drop Your Video Here</h2>
-                <p class="text-sm text-slate-500 mb-6">Supports MP4, MOV, AVI, and more (Max 500MB)</p>
+            <!-- KONTEN TENGAH -->
+            <div class="flex flex-col items-center text-center w-full md:w-2/4 z-10">
                 
-                <form id="uploadForm" class="w-full max-w-md">
-                    <div class="flex flex-col gap-3">
-                        <input type="file" id="videoInput" accept="video/*" required class="hidden">
-                        <label for="videoInput" class="cursor-pointer bg-white border border-slate-300 text-slate-700 font-medium py-2.5 px-4 rounded-lg hover:bg-slate-50 transition-colors w-full block">
-                            Pilih File Video
-                        </label>
-                        <span id="fileName" class="text-sm text-blue-600 font-medium truncate"></span>
-                        
-                        <button type="submit" id="btnProses" class="mt-2 bg-blue-600 text-white font-semibold py-3 px-6 rounded-xl hover:bg-blue-700 shadow-lg shadow-blue-500/30 transition-all flex justify-center items-center gap-2 w-full">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                            Process Video
+                <!-- Logo Utama -->
+                <img src="logo.png" alt="Aurion Transkrip Logo" class="w-72 md:w-96 mb-4 object-contain drop-shadow-lg">
+                
+                <!-- Tagline -->
+                <p class="text-gray-500 text-lg md:text-xl font-medium mb-10">
+                    Video to text, made simple.
+                </p>
+
+                <!-- Tombol START NOW (Memanggil fungsi JS) -->
+                <button onclick="startApp()" class="bg-[#cbd5e1] hover:bg-[#94a3b8] text-black font-bold text-lg py-4 px-16 rounded shadow-md transition-all duration-300 transform hover:-translate-y-1 block">
+                    START NOW
+                </button>
+
+                <!-- Label Sponsored -->
+                <p class="text-xs text-gray-500 font-semibold tracking-wider mt-16 uppercase">
+                    Sponsored By
+                </p>
+            </div>
+
+            <!-- IKLAN KANAN (ads2) -->
+            <div class="hidden lg:flex flex-col items-center w-1/4">
+                <img src="ads2.png" alt="Sponsor Kanan" class="w-full max-w-[250px] object-contain hover:scale-105 transition-transform duration-300">
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- BAGIAN 2: APLIKASI TRANSKRIP (Awalnya Disembunyikan) -->
+    <!-- ========================================== -->
+    <div id="appPage" class="hidden min-h-screen text-slate-800 p-4 md:p-8">
+        
+        <!-- HEADER / NAVIGASI ATAS -->
+        <header class="max-w-6xl mx-auto flex justify-between items-center mb-8 no-print">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+                <!-- Pakai logo.png yang tadi -->
+                <img src="logo.png" alt="Logo" class="h-10 object-contain">
+                <div>
+                    <h1 class="text-xl font-bold text-slate-900 leading-tight">Aurion Transkrip</h1>
+                    <p class="text-xs text-slate-500">Video to Text Generator</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-full border border-slate-200 shadow-sm cursor-pointer hover:bg-slate-50" onclick="goHome()">
+                    <span class="text-sm font-medium text-slate-600">Kembali ke Home</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-6xl mx-auto space-y-6">
+            
+            <!-- UPLOAD AREA -->
+            <div class="no-print bg-gradient-to-b from-blue-50 to-white border-2 border-dashed border-blue-300 rounded-2xl p-8 text-center shadow-sm relative overflow-hidden">
+                <div class="relative z-10 flex flex-col items-center">
+                    <div class="w-16 h-16 bg-blue-600 text-white rounded-2xl flex items-center justify-center shadow-lg shadow-blue-500/30 mb-4 transform hover:scale-105 transition-transform">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                    </div>
+                    <h2 class="text-xl font-bold text-slate-800 mb-1">Drag & Drop Your Video Here</h2>
+                    <p class="text-sm text-slate-500 mb-6">Supports MP4, MOV, AVI, and more (Max 500MB)</p>
+                    
+                    <form id="uploadForm" class="w-full max-w-md">
+                        <div class="flex flex-col gap-3">
+                            <input type="file" id="videoInput" accept="video/*" required class="hidden">
+                            <label for="videoInput" class="cursor-pointer bg-white border border-slate-300 text-slate-700 font-medium py-2.5 px-4 rounded-lg hover:bg-slate-50 transition-colors w-full block">
+                                Pilih File Video
+                            </label>
+                            <span id="fileName" class="text-sm text-blue-600 font-medium truncate"></span>
+                            
+                            <button type="submit" id="btnProses" class="mt-2 bg-blue-600 text-white font-semibold py-3 px-6 rounded-xl hover:bg-blue-700 shadow-lg shadow-blue-500/30 transition-all flex justify-center items-center gap-2 w-full">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                Process Video
+                            </button>
+                        </div>
+                    </form>
+                    <p id="statusArea" class="hidden text-sm text-blue-600 font-bold animate-pulse mt-4">⏳ Sedang memproses video di VPS... Mohon tunggu...</p>
+                </div>
+            </div>
+
+            <!-- HASIL TRANSKRIP -->
+            <div id="resultSection" class="hidden print-container bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+                
+                <div class="p-5 border-b border-slate-200 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-slate-50">
+                    <div class="flex items-center gap-3">
+                        <div class="p-2 bg-blue-100 text-blue-600 rounded-lg">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800">Transcription Results</h3>
+                            <p class="text-xs text-slate-500">Edit your transcript and view the video preview</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-2 no-print">
+                        <button onclick="window.print()" class="bg-red-500 hover:bg-red-600 text-white text-sm font-semibold py-2 px-4 rounded-lg flex items-center gap-2 shadow-sm transition-colors">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd"></path></svg>
+                            Save as PDF
+                        </button>
+                        <button onclick="downloadWord()" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold py-2 px-4 rounded-lg flex items-center gap-2 shadow-sm transition-colors">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd"></path></svg>
+                            Save as Word
                         </button>
                     </div>
-                </form>
-                <!-- Loading Status -->
-                <p id="statusArea" class="hidden text-sm text-blue-600 font-bold animate-pulse mt-4">⏳ Sedang memproses video di VPS... Mohon tunggu...</p>
-            </div>
-        </div>
-
-        <!-- HASIL TRANSKRIP (Tampil jika sudah selesai) -->
-        <div id="resultSection" class="hidden print-container bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
-            
-            <!-- Header Hasil -->
-            <div class="p-5 border-b border-slate-200 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-slate-50">
-                <div class="flex items-center gap-3">
-                    <div class="p-2 bg-blue-100 text-blue-600 rounded-lg">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                    </div>
-                    <div>
-                        <h3 class="text-lg font-bold text-slate-800">Transcription Results</h3>
-                        <p class="text-xs text-slate-500">Edit your transcript and view the video preview</p>
-                    </div>
                 </div>
-                
-                <!-- Tombol Aksi -->
-                <div class="flex gap-2 no-print">
-                    <button onclick="window.print()" class="bg-red-500 hover:bg-red-600 text-white text-sm font-semibold py-2 px-4 rounded-lg flex items-center gap-2 shadow-sm transition-colors">
-                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd"></path></svg>
-                        Save as PDF
-                    </button>
-                    <button onclick="downloadWord()" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold py-2 px-4 rounded-lg flex items-center gap-2 shadow-sm transition-colors">
-                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd"></path></svg>
-                        Save as Word
-                    </button>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-0">
+                    <!-- Kiri: Teks -->
+                    <div class="p-6 border-r border-slate-200 h-[500px] flex flex-col">
+                        <div class="no-print flex items-center gap-2 mb-4 pb-3 border-b border-slate-100">
+                            <select class="text-sm border-slate-200 rounded p-1 text-slate-600 outline-none"><option>Normal</option></select>
+                            <div class="w-px h-4 bg-slate-300 mx-1"></div>
+                            <button class="p-1 text-slate-400 hover:text-slate-700 font-bold">B</button>
+                            <button class="p-1 text-slate-400 hover:text-slate-700 italic font-serif">I</button>
+                            <button class="p-1 text-slate-400 hover:text-slate-700 underline">U</button>
+                        </div>
+                        <div id="transcriptText" class="overflow-y-auto flex-1 space-y-4 pr-2 print-text">
+                            <!-- Diisi JS -->
+                        </div>
+                    </div>
+
+                    <!-- Kanan: Video -->
+                    <div class="p-6 bg-slate-50 flex flex-col items-center justify-center relative min-h-[300px]">
+                        <video id="videoPreview" controls class="w-full rounded-xl shadow-lg border border-slate-300 bg-black aspect-video object-contain"></video>
+                        <div class="no-print mt-4 text-xs text-slate-500 text-center">
+                            <p>Video preview ini hanya tampil di layar.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
+        </main>
+    </div>
 
-            <!-- Area Split (Kiri Teks, Kanan Video) -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-0">
-                
-                <!-- KIRI: Teks Transkrip -->
-                <div class="p-6 border-r border-slate-200 h-[500px] flex flex-col">
-                    <!-- Toolbar Palsu (Visual Only) -->
-                    <div class="no-print flex items-center gap-2 mb-4 pb-3 border-b border-slate-100">
-                        <select class="text-sm border-slate-200 rounded p-1 text-slate-600 outline-none"><option>Normal</option></select>
-                        <div class="w-px h-4 bg-slate-300 mx-1"></div>
-                        <button class="p-1 text-slate-400 hover:text-slate-700 font-bold">B</button>
-                        <button class="p-1 text-slate-400 hover:text-slate-700 italic font-serif">I</button>
-                        <button class="p-1 text-slate-400 hover:text-slate-700 underline">U</button>
-                    </div>
-                    
-                    <!-- Konten Teks (Editable) -->
-                    <div id="transcriptText" class="overflow-y-auto flex-1 space-y-4 pr-2 print-text">
-                        <!-- Diisi oleh JS -->
-                    </div>
-                </div>
-
-                <!-- KANAN: Video Player -->
-                <div class="p-6 bg-slate-50 flex flex-col items-center justify-center relative min-h-[300px]">
-                    <!-- Video Player asli dari file upload -->
-                    <video id="videoPreview" controls class="w-full rounded-xl shadow-lg border border-slate-300 bg-black aspect-video object-contain"></video>
-                    
-                    <div class="no-print mt-4 text-xs text-slate-500 text-center">
-                        <p>Video preview ini hanya tampil di layar.</p>
-                        <p>Saat di-print ke PDF, area ini akan diganti dengan screenshot dari kode backend.</p>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-
-    </main>
-
+    <!-- SCRIPT JAVASCRIPT -->
     <script>
-        // ==========================================================
-        // ⚠️ GANTI URL DI BAWAH INI DENGAN IP VPS WINDOWS KAMU NANTI
-        // ==========================================================
-        const VPS_URL = "http://IP_VPS_KAMU:5000"; 
+        // ==========================================
+        // LOGIKA PERPINDAHAN HALAMAN (LANDING -> APP)
+        // ==========================================
+        function startApp() {
+            document.getElementById('landingPage').classList.add('hidden');
+            document.getElementById('appPage').classList.remove('hidden');
+            window.scrollTo(0, 0); // Scroll ke atas
+        }
+
+        function goHome() {
+            document.getElementById('appPage').classList.add('hidden');
+            document.getElementById('landingPage').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        // ==========================================
+        // LOGIKA APLIKASI TRANSKRIP
+        // ==========================================
+        const VPS_URL = "http://IP_VPS_KAMU:5000"; // ⚠️ GANTI DENGAN IP VPS KAMU
         
         const form = document.getElementById('uploadForm');
         const videoInput = document.getElementById('videoInput');
@@ -166,15 +214,12 @@
         const videoPreview = document.getElementById('videoPreview');
 
         let localVideoURL = null;
-        let rawData = []; // Menyimpan data dari VPS
+        let rawData = [];
 
-        // Tampilkan nama file saat dipilih
         videoInput.addEventListener('change', (e) => {
             if (e.target.files.length > 0) {
                 const file = e.target.files[0];
                 fileNameDisplay.innerText = `📁 ${file.name}`;
-                
-                // Bikin URL video lokal untuk diputar di preview kanan
                 if (localVideoURL) URL.revokeObjectURL(localVideoURL);
                 localVideoURL = URL.createObjectURL(file);
                 videoPreview.src = localVideoURL;
@@ -189,7 +234,6 @@
             const formData = new FormData();
             formData.append('video', file);
 
-            // UI State: Loading
             btnProses.disabled = true;
             btnProses.innerHTML = `<svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Memproses...`;
             statusArea.classList.remove('hidden');
@@ -220,13 +264,10 @@
             }
         });
 
-        // Fungsi Render Teks (Mengikuti gaya desain gambar)
         function renderTranscript(data) {
             data.forEach((item, index) => {
                 const div = document.createElement('div');
                 div.className = "group relative";
-                
-                // Format detik ke 00:00:00
                 const timeStr = new Date(item.start * 1000).toISOString().substr(11, 8);
                 
                 div.innerHTML = `
@@ -239,21 +280,14 @@
             });
         }
 
-        // ==========================================
-        // FUNGSI DOWNLOAD WORD (.docx)
-        // ==========================================
         function downloadWord() {
-            // Ambil teks dari elemen yang bisa diedit
             let wordContent = `<h2 style="text-align:center; font-family:Arial;">Aurion Transkrip</h2><hr>`;
-            
             const editableDivs = transcriptText.querySelectorAll('[contenteditable="true"]');
             const times = transcriptText.querySelectorAll('.text-xs.font-semibold');
             
             editableDivs.forEach((div, index) => {
                 const time = times[index].innerText;
                 const text = div.innerText;
-                // Format tabel: Kiri Teks, Kanan Gambar (Sesuai request awalmu)
-                // Tapi karena desain barunya pakai video player, kita keluarkan teks + gambarnya dari backend
                 const imgUrl = rawData[index] ? rawData[index].gambar : '';
                 
                 wordContent += `
@@ -271,14 +305,7 @@
                 `;
             });
 
-            const htmlContent = `
-                <!DOCTYPE html>
-                <html>
-                <head><meta charset="UTF-8"></head>
-                <body>${wordContent}</body>
-                </html>
-            `;
-
+            const htmlContent = `<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body>${wordContent}</body></html>`;
             const converted = htmlDocx.asBlob(htmlContent);
             const url = URL.createObjectURL(converted);
             const a = document.createElement('a');
